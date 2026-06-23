@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Progress · Nutrition Coach{% endblock %}
+{% block content %}
+<div class="layout-with-sidebar">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand__mark">◆</span> Nutrition Coach</div>
+    <p class="sidebar__tagline">Eat well. Move well.</p>
+    <nav class="nav-links">
+      <a href="/user/dashboard">Dashboard</a>
+      <a href="/user/results">Recommendations</a>
+      <a href="/user/progress" class="active">Progress</a>
+      <a href="/user/profile">Profile</a>
+    </nav>
+    <div class="sidebar__spacer"></div>
+    <form method="post" action="/auth/logout"><button type="submit" class="btn btn-sidebar-ghost full">Sign out</button></form>
+  </aside>
+  <main class="main-area">
+    <header class="page-head">
+      <p class="eyebrow">Tracking</p>
+      <h1 class="page-title">Progress</h1>
+      <p class="lead muted">Last seven days of intake, burn, and weight — with room to breathe.</p>
+    </header>
+
+    <section class="card">
+      <h2 class="section-title" style="font-size:1.15rem;margin-top:0;">Activity calendar</h2>
+      <p class="small muted" style="margin-bottom:0;">Days with logs: {{ data.calendar_marks|join(', ') or 'None yet — log a meal from the dashboard.' }}</p>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2 class="section-title" style="font-size:1.15rem;margin-top:0;">Daily calories</h2>
+        <p class="small muted">Consumed vs burned vs your DCR line</p>
+        <canvas id="chart-cal" height="240"></canvas>
+      </div>
+      <div class="card">
+        <h2 class="section-title" style="font-size:1.15rem;margin-top:0;">Weight trend</h2>
+        <p class="small muted">From weight check-ins</p>
+        <canvas id="chart-weight" height="240"></canvas>
+      </div>
+    </section>
+
+    <section class="metrics-grid" style="margin-top: var(--space-section); margin-bottom: 0;">
+      <article class="metric-card">
+        <span class="metric-card__label">Avg consumed / day</span>
+        <div class="metric-card__value">{{ '%.0f'|format(data.weekly.avg_calories_consumed) }}</div>
+        <span class="metric-card__hint">Rolling 7-day window</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-card__label">Avg burned / day</span>
+        <div class="metric-card__value">{{ '%.0f'|format(data.weekly.avg_calories_burned) }}</div>
+        <span class="metric-card__hint">From logged exercise</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-card__label">Avg net calories</span>
+        <div class="metric-card__value">{{ '%.0f'|format(data.weekly.avg_net_calories) }}</div>
+        <span class="metric-card__hint">Intake minus burn</span>
+      </article>
+      <article class="metric-card metric-card--wide">
+        <span class="metric-card__label">BMI (latest weight)</span>
+        <div class="metric-card__value">{% if data.weekly.current_bmi %}{{ '%.1f'|format(data.weekly.current_bmi) }}{% else %}—{% endif %}</div>
+        <span class="metric-card__hint">Uses profile height and most recent weight log</span>
+      </article>
+    </section>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script type="application/json" id="progress-data">{{ progress_json|safe }}</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const raw = document.getElementById('progress-data').textContent;
+  const data = JSON.parse(raw);
+  const labels = data.daily_chart.map(d => d.date.slice(5));
+  const consumed = data.daily_chart.map(d => d.consumed);
+  const burned = data.daily_chart.map(d => d.burned);
+  const dcrLine = data.daily_chart.map(d => d.dcr);
+  const green = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#2d6a4f';
+  const ctx = document.getElementById('chart-cal');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Consumed', data: consumed, backgroundColor: green, borderRadius: 6 },
+          { label: 'Burned', data: burned, backgroundColor: 'rgba(107, 127, 116, 0.45)', borderRadius: 6 },
+          { label: 'DCR', data: dcrLine, type: 'line', borderColor: '#e9a017', borderWidth: 2, fill: false, tension: 0.3 }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16 } } },
+        scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.06)' } }, x: { grid: { display: false } } }
+      }
+    });
+  }
+  const wctx = document.getElementById('chart-weight');
+  const wdata = data.weight_series;
+  if (wctx && wdata.length) {
+    new Chart(wctx, {
+      type: 'line',
+      data: {
+        labels: wdata.map(w => w.date.slice(5)),
+        datasets: [{ label: 'Weight (kg)', data: wdata.map(w => w.weight), borderColor: green, borderWidth: 2, tension: 0.35, fill: 'start', backgroundColor: 'rgba(45, 106, 79, 0.08)' }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: false, grid: { color: 'rgba(0,0,0,0.06)' } }, x: { grid: { display: false } } }
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

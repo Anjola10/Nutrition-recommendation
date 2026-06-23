@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin · Users{% endblock %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">Admin</div>
+    <nav class="stack">
+      <a href="/admin">Overview</a>
+      <a href="/admin/users" class="active">Users</a>
+      <a href="/admin/foods">Foods</a>
+      <a href="/admin/exercises">Exercises</a>
+      <a href="/admin/recommendations">Recommendations</a>
+    </nav>
+    <form method="post" action="/auth/logout"><button class="btn btn-ghost full" type="submit">Logout</button></form>
+  </aside>
+  <div class="admin-main">
+    <h1>Users</h1>
+    <div class="table-wrap card">
+      <table>
+        <thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Health goal</th></tr></thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>{{ u.full_name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.created_at }}</td>
+            <td>{{ u.profile.health_goal if u.profile else '—' }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

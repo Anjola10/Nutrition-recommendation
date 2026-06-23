@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Admin · Exercises{% endblock %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">Admin</div>
+    <nav class="stack">
+      <a href="/admin">Overview</a>
+      <a href="/admin/users">Users</a>
+      <a href="/admin/foods">Foods</a>
+      <a href="/admin/exercises" class="active">Exercises</a>
+      <a href="/admin/recommendations">Recommendations</a>
+    </nav>
+    <form method="post" action="/auth/logout"><button class="btn btn-ghost full" type="submit">Logout</button></form>
+  </aside>
+  <div class="admin-main">
+    <h1>Exercises</h1>
+    <section class="card stack">
+      <h2>Add exercise</h2>
+      <label>Name<input id="e-name" required></label>
+      <label>Description<input id="e-desc"></label>
+      <label>Sets / reps<input id="e-sr" placeholder="e.g. 3 sets x 10 reps"></label>
+      <label>Instructions<textarea id="e-inst" rows="4" placeholder="One instruction per line"></textarea></label>
+      <label>Category
+        <select id="e-cat">
+          <option>cardio</option><option>strength</option><option>flexibility</option><option>balance</option>
+        </select>
+      </label>
+      <label>kcal / hour<input id="e-cal" type="number" step="1" required></label>
+      <label>Difficulty
+        <select id="e-diff"><option>beginner</option><option>intermediate</option><option>advanced</option></select>
+      </label>
+      <label>Muscle groups<input id="e-mg"></label>
+      <button type="button" class="btn btn-primary" id="btn-add-ex">Save exercise</button>
+    </section>
+    <div class="table-wrap card">
+      <table>
+        <thead><tr><th>Name</th><th>Category</th><th>Difficulty</th><th></th></tr></thead>
+        <tbody>
+          {% for ex in exercises %}
+          <tr>
+            <td>{{ ex.name }}</td>
+            <td>{{ ex.category }}</td>
+            <td>{{ ex.difficulty }}</td>
+            <td><button type="button" class="btn btn-ghost" style="color:#b91c1c;border-color:#fecaca" data-del="{{ ex.id }}">Delete</button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+document.getElementById('btn-add-ex').addEventListener('click', async () => {
+  const body = {
+    name: document.getElementById('e-name').value,
+    description: document.getElementById('e-desc').value,
+    sets_reps: document.getElementById('e-sr').value,
+    instructions: document.getElementById('e-inst').value,
+    category: document.getElementById('e-cat').value,
+    calories_burned_per_hour: parseFloat(document.getElementById('e-cal').value),
+    difficulty: document.getElementById('e-diff').value,
+    muscle_groups: document.getElementById('e-mg').value,
+  };
+  const res = await fetch('/admin/exercises', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (res.ok) location.reload();
+  else alert('Failed');
+});
+document.querySelectorAll('[data-del]').forEach((btn) => btn.addEventListener('click', async () => {
+  const res = await fetch('/admin/exercises/' + btn.dataset.del, { method: 'DELETE', credentials: 'same-origin' });
+  if (res.ok) btn.closest('tr').remove();
+}));
+</script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Admin · Recommendations{% endblock %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">Admin</div>
+    <nav class="stack">
+      <a href="/admin">Overview</a>
+      <a href="/admin/users">Users</a>
+      <a href="/admin/foods">Foods</a>
+      <a href="/admin/exercises">Exercises</a>
+      <a href="/admin/recommendations" class="active">Recommendations</a>
+    </nav>
+    <form method="post" action="/auth/logout"><button class="btn btn-ghost full" type="submit">Logout</button></form>
+  </aside>
+  <div class="admin-main">
+    <h1>Recent meal recommendations</h1>
+    <div class="table-wrap card">
+      <table>
+        <thead><tr><th>User</th><th>Meal</th><th>Type</th><th>Hybrid</th><th>When</th></tr></thead>
+        <tbody>
+          {% for r in rows %}
+          <tr>
+            <td>{{ r.user.full_name }}</td>
+            <td>{{ r.food.name if r.food else '—' }}</td>
+            <td>{{ r.meal_type }}</td>
+            <td>{{ '%.2f'|format(r.hybrid_score) }}</td>
+            <td>{{ r.created_at }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

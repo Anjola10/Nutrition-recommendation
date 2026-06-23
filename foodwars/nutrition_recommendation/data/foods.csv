@@ -1,0 +1,53 @@
+name,description,calories,protein_g,carbs_g,fat_g,fiber_g,tags,meal_type
+Steel-cut Oatmeal,Warm oats with cinnamon and berries,320,12,55,6,8,high-fiber vegetarian breakfast,breakfast
+Scrambled Eggs,Soft eggs with herbs,220,18,2,15,0,high-protein eggs gluten_free,breakfast
+Greek Yogurt Parfait,Yogurt with honey and berries,280,18,32,8,3,vegetarian dairy high-protein,breakfast
+Smoothie Bowl,Blended fruits with granola topping,340,8,58,9,6,vegetarian fiber,breakfast
+Whole Wheat Toast,Two slices with light spread,180,6,30,4,4,vegetarian,breakfast
+Avocado Toast,Whole grain toast with mashed avocado,290,8,28,16,8,vegetarian high-fiber,breakfast
+Banana Pancakes,Whole wheat banana pancakes,380,10,52,12,4,vegetarian,breakfast
+Boiled Eggs,Two large boiled eggs,140,12,1,10,0,high-protein eggs gluten_free,breakfast
+Fruit Salad,Mixed seasonal fresh fruit,180,2,44,0,6,vegan gluten_free high-fiber,breakfast
+Moi Moi,Steamed Nigerian bean pudding,260,14,28,8,6,vegan nigerian high-protein gluten_free,breakfast
+Grilled Chicken Salad,Mixed greens with grilled chicken,380,42,18,14,5,high-protein gluten_free,lunch
+Brown Rice and Beans,Plant protein bowl with spices,420,14,72,8,12,vegan nigerian high-fiber,lunch
+Vegetable Stir Fry,Tofu and mixed vegetables,320,16,38,12,7,vegan high-fiber,lunch
+Tuna Sandwich,Whole wheat with light mayo,410,32,38,12,4,pescatarian fish,lunch
+Jollof Rice,Classic smoky tomato rice,480,12,78,14,3,nigerian chicken gluten_free,lunch
+Egusi Soup,Melon seed soup with greens,420,22,18,28,4,nigerian fish soup gluten_free,lunch
+Pounded Yam,With light vegetable soup,520,8,95,10,5,nigerian vegetarian yam gluten_free,lunch
+Ofada Rice,Local brown rice with sauce,450,10,72,14,4,nigerian high-fiber,lunch
+Lentil Soup,Hearty lentils with vegetables,360,20,52,6,14,vegan high-fiber high-protein,lunch
+Quinoa Bowl,Quinoa with roasted vegetables,400,14,58,12,8,vegetarian gluten_free,lunch
+Garden Salad,Large mixed salad no dressing heavy,120,4,14,5,4,vegan gluten_free,lunch
+Baked Salmon,Lemon herb salmon fillet,480,40,6,28,2,pescatarian fish high-protein gluten_free,dinner
+Grilled Tilapia,Spiced grilled fish with vegetables,420,38,12,22,3,pescatarian fish nigerian gluten_free,dinner
+Vegetable Curry,Chickpea coconut curry,440,16,48,18,9,vegan high-fiber,dinner
+Chicken Stew,Light tomato chicken stew,460,45,18,20,3,high-protein gluten_free,dinner
+Ofada Stew,Palm oil stew with assorted meat,580,28,22,42,3,nigerian meat,lunch
+Efo Riro,Spinach stew with fish,380,28,14,24,5,nigerian fish pescatarian gluten_free,dinner
+Catfish Pepper Soup,Spicy light pepper soup,320,34,8,14,1,nigerian fish pescatarian gluten_free,dinner
+Chicken Pepper Soup,Light spicy broth with chicken,280,32,6,12,1,nigerian chicken high-protein gluten_free,dinner
+Stir Fried Vegetables,Mixed veg with tofu,260,14,22,12,6,vegan gluten_free,dinner
+Sweet Potato and Chicken,Baked sweet potato with chicken,440,38,42,10,7,high-protein gluten_free,dinner
+Jollof with Grilled Fish,Party-style plate,520,30,65,16,3,nigerian fish pescatarian,dinner
+Moi Moi Side,Small portion bean cake,130,8,14,4,3,vegan nigerian snack,snack
+Almonds,Raw almonds handful,170,6,6,14,3,vegetarian nuts vegan snack,snack
+Apple Slices,Fresh apple with cinnamon,80,0,20,0,3,vegan gluten_free,snack
+Greek Yogurt Cup,Plain low-fat yogurt,120,15,8,3,0,vegetarian dairy high-protein,snack
+Boiled Groundnuts,Boiled peanuts lightly salted,200,9,14,14,4,vegetarian nuts nigerian,snack
+Garden Eggs,Small African eggplants raw,25,1,5,0,2,vegan nigerian gluten_free,snack
+Cucumber Slices,With lime,20,1,4,0,1,vegan gluten_free,snack
+Protein Bar,Low sugar whey bar,200,20,18,7,3,vegetarian dairy gluten_free,snack
+Coconut Chips,Unsweetened toasted,150,2,6,14,4,vegan gluten_free,snack
+Zobo Drink,Hibiscus drink unsweetened,40,0,10,0,0,vegan nigerian gluten_free,snack
+Tiger Nuts,Raw tiger nuts,180,4,20,10,8,vegan nigerian gluten_free,snack
+Brown Bread Toast,One slice peanut butter,220,8,24,10,2,vegetarian,snack
+Boiled Plantain,Small ripe plantain,180,2,44,0,3,vegan nigerian gluten_free,snack
+Akara,Black-eyed pea fritters baked,240,12,22,10,4,vegan nigerian high-protein,snack
+Suya Chicken Skewer,Lean grilled spice rub,210,28,4,9,1,nigerian chicken high-protein gluten_free,snack
+Grilled Turkey Salad,Light lunch salad,360,40,12,16,4,high-protein gluten_free,lunch
+Ewedu and Gbegiri,Light soup combo with small amala,480,18,65,16,6,nigerian vegetarian soup,lunch
+Waakye,Rice and beans Ghana style,440,12,78,10,8,vegan high-fiber,lunch
+Spinach Omelette,Two eggs with spinach,240,18,4,16,2,vegetarian eggs gluten_free,breakfast
+Turkey Sandwich,Whole wheat lean turkey,380,30,40,10,4,high-protein,lunch

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Nutrition Coach{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+{% block content %}
+<div id="rec-loading-overlay" class="loading-screen" aria-busy="true" aria-label="Loading recommendations">
+  <div class="loading-screen__backdrop"></div>
+  <div class="loading-screen__panel">
+    <div class="loading-screen__mark" aria-hidden="true">🥗</div>
+    <div class="spinner spinner--lg" role="presentation"></div>
+    <h2 class="loading-screen__title">Preparing your plan</h2>
+    <p class="loading-screen__sub">Matching meals to your goals and daily energy needs…</p>
+    <figure class="fun-fact" id="fun-fact-wrap">
+      <figcaption class="fun-fact__label">Did you know?</figcaption>
+      <blockquote class="fun-fact__text" id="fun-fact">Loading a fresh fact…</blockquote>
+    </figure>
+    <div class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<div class="layout-with-sidebar">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand__mark">◆</span> Nutrition Coach</div>
+    <p class="sidebar__tagline">Eat well. Move well.</p>
+    <nav class="nav-links">
+      <a href="/user/dashboard" class="active">Dashboard</a>
+      <a href="/user/results">Recommendations</a>
+      <a href="/user/progress">Progress</a>
+      <a href="/user/profile">Profile</a>
+    </nav>
+    <div class="sidebar__spacer"></div>
+    <form method="post" action="/auth/logout"><button type="submit" class="btn btn-sidebar-ghost full">Sign out</button></form>
+  </aside>
+  <main class="main-area">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Your dashboard</p>
+        <h1 class="page-title">Hello, {% if user.full_name and user.full_name.strip() %}{{ user.full_name.strip().split()[0] }}{% else %}there{% endif %}</h1>
+        <p class="lead muted">Meals and workouts tailored to your profile — expand a card for details or log in one tap.</p>
+      </div>
+    </header>
+
+    <section class="metrics-grid" id="metrics">
+      <article class="metric-card">
+        <span class="metric-card__label">Body mass index</span>
+        <div class="metric-card__value" id="metric-bmi">{{ '%.1f'|format(profile.bmi) if profile.bmi else '—' }}</div>
+        <span class="badge badge--bmi bmi-{{ bmi_category or 'normal' }}" id="metric-bmi-cat">{{ (bmi_category or 'normal')|replace('_', ' ')|title }}</span>
+      </article>
+      <article class="metric-card">
+        <span class="metric-card__label">Total daily energy</span>
+        <div class="metric-card__value" id="metric-tdee">{{ '%.0f'|format(profile.tdee) if profile.tdee else '—' }} <span class="metric-card__unit">kcal</span></div>
+        <span class="metric-card__hint">TDEE — maintenance estimate</span>
+      </article>
+      <article class="metric-card metric-card--accent">
+        <span class="metric-card__label">Daily calorie target</span>
+        <div class="metric-card__value" id="metric-dcr">{{ '%.0f'|format(profile.dcr) if profile.dcr else '—' }} <span class="metric-card__unit">kcal</span></div>
+        <span class="metric-card__hint">DCR — adjusted for your goal</span>
+      </article>
+      <article class="metric-card metric-card--wide">
+        <span class="metric-card__label">Today vs target</span>
+        <div class="cal-bar cal-bar--hero" id="cal-bar" data-dcr="{{ profile.dcr or 0 }}">
+          <div class="cal-bar-fill" id="cal-bar-fill" style="width:0%"></div>
+        </div>
+        <p class="metric-card__hint" id="cal-bar-label">Log meals from cards below to track today’s intake</p>
+      </article>
+    </section>
+
+    <div id="rec-error" class="alert alert-error hidden" role="alert"></div>
+
+    <section id="rec-section" class="rec-section hidden">
+      <div class="section-header">
+        <h2 class="section-title">Recommended meals</h2>
+        <p class="section-desc muted">Top picks per meal slot — match score blends your tastes with patterns from similar profiles.</p>
+      </div>
+      <div class="tabs tabs--segment" role="tablist">
+        <button type="button" class="tab active" data-tab="breakfast" role="tab" aria-selected="true">Breakfast</button>
+        <button type="button" class="tab" data-tab="lunch" role="tab" aria-selected="false">Lunch</button>
+        <button type="button" class="tab" data-tab="dinner" role="tab" aria-selected="false">Dinner</button>
+        <button type="button" class="tab" data-tab="snack" role="tab" aria-selected="false">Snacks</button>
+      </div>
+      {% for mt in ['breakfast','lunch','dinner','snack'] %}
+      <div class="tab-panel {% if not loop.first %}hidden{% endif %}" data-panel="{{ mt }}" id="panel-{{ mt }}" role="tabpanel"></div>
+      {% endfor %}
+
+      <div class="section-header section-header--spaced">
+        <h2 class="section-title">Movement ideas</h2>
+        <p class="section-desc muted">Exercises matched to your goal and activity level.</p>
+      </div>
+      <div class="exercise-strip" id="exercise-cards"></div>
+    </section>
+  </main>
+</div>
+<script>
+  window.__DASH_INIT__ = true;
+  window.__PROFILE_DCR__ = {{ profile.dcr or 0 }};
+  window.__TODAY_CONSUMED__ = {{ today_consumed }};
+</script>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.__DASH_INIT__) return;
+  loadDashboardRecommendations();
+  loadTodayCalories();
+});
+</script>
+{% endblock %}

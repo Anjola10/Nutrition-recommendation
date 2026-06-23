@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="brand">Admin</div>
+    <nav class="stack">
+      <a href="/admin">Overview</a>
+      <a href="/admin/users">Users</a>
+      <a href="/admin/foods">Foods</a>
+      <a href="/admin/exercises">Exercises</a>
+      <a href="/admin/recommendations">Recommendations</a>
+    </nav>
+    <form method="post" action="/auth/logout" class="mt-xl"><button class="btn btn-ghost full" type="submit">Logout</button></form>
+  </aside>
+  <div class="admin-main">
+    <h1>Overview</h1>
+    <div class="grid cards" style="margin-top:1rem;">
+      <div class="card"><span class="muted small">Users</span><div class="metric-val">{{ users_count }}</div></div>
+      <div class="card"><span class="muted small">Meal recommendations</span><div class="metric-val">{{ rec_count }}</div></div>
+      <div class="card"><span class="muted small">Foods</span><div class="metric-val">{{ foods_count }}</div></div>
+      <div class="card"><span class="muted small">Exercises</span><div class="metric-val">{{ ex_count }}</div></div>
+    </div>
+    <p class="muted small mt-xl">Use the sidebar to manage catalog data and view users.</p>
+  </div>
+</div>
+{% endblock %}

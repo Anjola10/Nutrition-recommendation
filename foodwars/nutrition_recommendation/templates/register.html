@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Register · Nutrition Coach{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">Nutrition Coach</p>
+    <h1>Create account</h1>
+    <p class="lead-auth muted">We’ll guide you through your health profile next.</p>
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="/auth/register" class="stack">
+      <label>Full name<input type="text" name="full_name" required value="{{ form.full_name or '' }}"></label>
+      <label>Email<input type="email" name="email" required value="{{ form.email or '' }}"></label>
+      <label>Password<input type="password" name="password" required minlength="6"></label>
+      <details class="admin-hint">
+        <summary>Admin registration (optional)</summary>
+        <label>Admin code<input type="password" name="admin_code" autocomplete="off" placeholder="Leave blank for standard user"></label>
+      </details>
+      <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+    <p class="muted small"><a href="/login">Back to login</a></p>
+  </div>
+</div>
+{% endblock %}

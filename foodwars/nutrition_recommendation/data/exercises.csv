@@ -1,0 +1,34 @@
+name,description,category,calories_burned_per_hour,difficulty,muscle_groups
+Running,Outdoor or treadmill steady run,cardio,650,intermediate,legs
+Brisk Walking,Fast-paced walk,cardio,280,beginner,legs
+Cycling,Moderate outdoor cycling,cardio,500,intermediate,legs
+Jump Rope,High-intensity rope intervals,cardio,700,advanced,calves
+Swimming,Lap swimming,cardio,550,intermediate,full body
+Zumba,Dance cardio class,cardio,450,beginner,full body
+Aerobics,Low-impact aerobics class,cardio,400,beginner,full body
+HIIT,High intensity interval training,cardio,800,advanced,full body
+Push Ups,Bodyweight chest and triceps,strength,250,beginner,chest
+Pull Ups,Bodyweight vertical pull,strength,350,intermediate,back
+Squats,Bodyweight or weighted squats,strength,400,intermediate,legs
+Deadlifts,Barbell hip hinge,strength,550,advanced,back
+Bench Press,Barbell horizontal press,strength,450,intermediate,chest
+Lunges,Walking or static lunges,strength,350,beginner,legs
+Planks,Isometric core hold,strength,200,beginner,core
+Dumbbell Rows,Single-arm rows,strength,380,intermediate,back
+Yoga,Flow and static poses,flexibility,200,beginner,flexibility
+Stretching Routine,Full-body static stretch,flexibility,120,beginner,flexibility
+Pilates,Core-focused low-impact,flexibility,220,intermediate,core
+Hip Flexor Stretch,Targeted mobility,flexibility,100,beginner,hips
+Single Leg Stand,Balance drill,balance,80,beginner,ankles
+Bosu Ball Training,Unstable surface training,balance,280,intermediate,legs
+Balance Board,Wobble board exercises,balance,200,intermediate,legs
+Tai Chi,Slow controlled movement,balance,200,beginner,balance
+Stair Climbing,Continuous stairs,cardio,520,intermediate,legs
+Rowing Machine,Steady rowing,cardio,600,intermediate,back
+Kettlebell Swings,Hip drive swing,strength,600,intermediate,glutes
+Mountain Climbers,High plank knee drives,cardio,500,intermediate,core
+Elliptical Trainer,Low-impact machine cardio,cardio,450,beginner,legs
+Battle Ropes,Wave and slam intervals,cardio,700,advanced,arms
+Leg Press,Machine leg press,strength,320,beginner,legs
+Tricep Dips,Parallel bar dips,strength,300,intermediate,triceps
+Side Plank,Isometric oblique hold,strength,180,beginner,obliques

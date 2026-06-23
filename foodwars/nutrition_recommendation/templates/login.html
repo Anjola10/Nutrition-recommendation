@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login · Nutrition Coach{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <p class="eyebrow">Nutrition Coach</p>
+    <h1>Welcome back</h1>
+    <p class="lead-auth muted">Sign in to your personalized meal and movement dashboard.</p>
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="/auth/login" class="stack">
+      <label>Email<input type="email" name="email" required autocomplete="username"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+      <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <p class="muted small">New here? <a href="/register">Create an account</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Recommendations · Nutrition Coach{% endblock %}
+{% block content %}
+<div class="layout-with-sidebar">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand__mark">◆</span> Nutrition Coach</div>
+    <p class="sidebar__tagline">Eat well. Move well.</p>
+    <nav class="nav-links">
+      <a href="/user/dashboard">Dashboard</a>
+      <a href="/user/results" class="active">Recommendations</a>
+      <a href="/user/progress">Progress</a>
+      <a href="/user/profile">Profile</a>
+    </nav>
+    <div class="sidebar__spacer"></div>
+    <form method="post" action="/auth/logout"><button type="submit" class="btn btn-sidebar-ghost full">Sign out</button></form>
+  </aside>
+  <main class="main-area">
+    <header class="page-head">
+      <p class="eyebrow">Library</p>
+      <h1 class="page-title">Saved recommendations</h1>
+      <p class="lead muted">Snapshot from your last hybrid run — content + collaborative scores.</p>
+    </header>
+    {% for mt in ['breakfast', 'lunch', 'dinner', 'snack'] %}
+      {% set items = meals_by_type.get(mt, []) %}
+      {% if items %}
+      <div class="section-header">
+        <h2 class="section-title">{{ mt|title }}</h2>
+      </div>
+      <div class="grid cards">
+        {% for m in items %}
+        {% set pct = (m.hybrid_score * 100)|round|int %}
+        <article class="meal-card meal-card--readonly" data-meal="{{ m.food.meal_type }}">
+          <div class="meal-card__readonly-inner">
+            <div class="meal-card__title-row">
+              <h3 class="meal-card__title">{{ m.food.name }}</h3>
+              <span class="meal-card__kcal">{{ '%.0f'|format(m.food.calories) }} kcal</span>
+            </div>
+            <div class="meal-macros">
+              <span class="macro-pill"><span>P</span>{{ '%.0f'|format(m.food.protein_g) }}g</span>
+              <span class="macro-pill"><span>C</span>{{ '%.0f'|format(m.food.carbs_g) }}g</span>
+              <span class="macro-pill"><span>F</span>{{ '%.0f'|format(m.food.fat_g) }}g</span>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-block__title">Ingredients</h4>
+              <p class="detail-block__text">{{ (m.food.ingredients or 'No ingredients listed.') | e }}</p>
+            </div>
+            <div class="detail-block">
+              <h4 class="detail-block__title">Recipe</h4>
+              <p class="detail-block__text">{{ (m.food.recipe_steps or 'No recipe steps listed.') | e | replace('\n', '<br>') | safe }}</p>
+            </div>
+            <div class="match-row">
+              <span class="match-label">Hybrid</span>
+              <div class="match-bar"><div class="match-high" style="width: {{ pct }}%"></div></div>
+              <span class="match-pct">{{ pct }}%</span>
+            </div>
+            <p class="small muted" style="margin-top:0.75rem;">Content {{ '%.0f'|format(m.content_score * 100) }}% · CF {{ '%.0f'|format(m.cf_score * 100) }}%</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endfor %}
+    {% if not has_any %}
+    <div class="card">
+      <p class="muted" style="margin:0;">No recommendations yet. Open the <a href="/user/dashboard">dashboard</a> to generate a fresh set.</p>
+    </div>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}
